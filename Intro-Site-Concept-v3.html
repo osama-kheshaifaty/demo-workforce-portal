@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masar | Crews for every site</title>
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500..800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+(function(){var t=null,l=null;try{t=localStorage.getItem('ms-theme');l=localStorage.getItem('ms-lang');}catch(e){}
+if(!t){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+var d=document.documentElement;d.setAttribute('data-theme',t);if(l==='ar'){d.lang='ar';d.dir='rtl';}})();
+</script>
+<style>
+/*
+VOICE: friendly and clear, like a good explainer; plain words a site manager understands at a glance.
+IDEA: a transit route map. Our base is the hub, client sites are stations, crews ride the lines.
+PICTURE: an animated map of the Eastern Province with crew buses moving to sites, then an illustrated story with a bus driving down the page.
+COLOUR and TYPE: white, deep petrol ink, line colours coral, teal and violet, sun yellow for hard hats. Baloo Bhaijaan 2 (rounded, bilingual) + IBM Plex Sans Arabic.
+LAYOUT: generous white, rounded panels, a route line that ties the steps together; everything stacks to one column on phones.
+*/
+:root{
+  --bg:#FFFFFF; --soft:#F2F7F7; --card:#FFFFFF; --ink:#0E2A30; --ink-2:#4A6369; --muted:#7D9196;
+  --line:rgba(14,42,48,.11); --line-2:rgba(14,42,48,.22);
+  --coral:#FF5A4E; --teal:#0EA399; --violet:#6E56CF; --sun:#FFC531;
+  --coral-t:#FFE9E6; --teal-t:#DDF4F1; --violet-t:#ECE8FB; --sun-t:#FFF4D1;
+  --land:#F5F0E6; --water:#D3ECF1; --water-ink:#7DB7C4; --road:#FFFFFF;
+  --skin:#C98B5E; --body:#0E2A30; --logo:#0E2A30;
+  --shadow:0 30px 60px -32px rgba(14,42,48,.35);
+  --ease:cubic-bezier(.22,.8,.24,1);
+  --head:"Baloo Bhaijaan 2","IBM Plex Sans Arabic",system-ui,sans-serif;
+}
+[data-theme="dark"]{
+  --bg:#0B1A1F; --soft:#10252B; --card:#132B32; --ink:#E9F2F3; --ink-2:#A1B8BC; --muted:#6F878C;
+  --line:rgba(255,255,255,.09); --line-2:rgba(255,255,255,.2);
+  --coral:#FF6D62; --teal:#22C3B7; --violet:#8D78F0; --sun:#FFC531;
+  --coral-t:rgba(255,109,98,.14); --teal-t:rgba(34,195,183,.13); --violet-t:rgba(141,120,240,.15); --sun-t:rgba(255,197,49,.13);
+  --land:#14303A; --water:#0A222B; --water-ink:#2E5966; --road:#1D3C46;
+  --body:#E9F2F3; --logo:#1F4049;
+  --shadow:0 30px 70px -30px rgba(0,0,0,.75);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+[dir="rtl"] body{line-height:1.85}
+[dir="rtl"] *{letter-spacing:0 !important}
+svg{display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:10px}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.band{padding-block:clamp(72px,10vw,130px)}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.1;text-wrap:balance;color:var(--ink)}
+[dir="rtl"] h1,[dir="rtl"] h2,[dir="rtl"] h3{line-height:1.35}
+.h2{font-size:clamp(34px,4.6vw,56px);max-width:20ch}
+.kick{display:flex;align-items:center;gap:12px;margin-bottom:18px;font-weight:600;font-size:15px;color:var(--ink-2)}
+.kick i{width:22px;height:22px;border-radius:50%;border:5px solid var(--c,var(--teal));background:var(--bg);flex:none}
+.intro{font-size:clamp(17px,1.5vw,19px);color:var(--ink-2);max-width:52ch;margin-top:16px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:16px;font-weight:600;font-size:16px;white-space:nowrap;transition:transform .2s var(--ease),box-shadow .2s,background-color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn-main{background:var(--ink);color:var(--bg);box-shadow:0 10px 24px -12px rgba(14,42,48,.6)}
+.btn-coral{background:var(--coral);color:#fff;box-shadow:0 10px 24px -12px var(--coral)}
+.btn-soft{background:var(--soft);color:var(--ink)}
+.btn.sm{min-height:42px;padding:0 18px;font-size:15px;border-radius:13px}
+
+/* ===== Header ===== */
+.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:box-shadow .3s}
+.top.scrolled{box-shadow:0 1px 0 var(--line)}
+.top-in{height:72px;display:flex;align-items:center;gap:22px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:800;font-size:26px;line-height:1}
+.logo svg{width:38px;height:38px}
+.nav{display:flex;gap:2px;margin-inline-start:14px}
+.nav a{padding:8px 13px;border-radius:12px;font-weight:500;font-size:15px;color:var(--ink-2);transition:background-color .2s,color .2s}
+.nav a:hover{background:var(--soft);color:var(--ink)}
+.acts{margin-inline-start:auto;display:flex;gap:8px;align-items:center}
+.pill{display:flex;background:var(--soft);border-radius:14px;padding:4px}
+.pill button{min-width:40px;height:36px;padding:0 10px;border-radius:11px;font-weight:600;font-size:14px;color:var(--ink-2);display:grid;place-items:center;transition:background-color .25s,color .25s}
+.pill button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 2px 8px -3px rgba(14,42,48,.3)}
+.pill svg{width:18px;height:18px}
+.burger{display:none;width:44px;height:44px;border-radius:13px;background:var(--soft);place-items:center}
+.burger svg{width:20px;height:20px}
+.sheet-nav{position:fixed;inset:72px 12px auto 12px;background:var(--card);border-radius:24px;box-shadow:var(--shadow);padding:12px;display:grid;gap:2px;opacity:0;transform:translateY(-10px) scale(.98);pointer-events:none;transition:opacity .25s,transform .35s var(--ease);z-index:49;border:1px solid var(--line)}
+.top.open .sheet-nav{opacity:1;transform:none;pointer-events:auto}
+.sheet-nav a{padding:14px 16px;border-radius:14px;font-family:var(--head);font-weight:600;font-size:21px;display:flex;align-items:center;gap:12px}
+.sheet-nav a::before{content:"";width:12px;height:12px;border-radius:50%;border:3.5px solid var(--c);flex:none}
+.sheet-nav a:hover{background:var(--soft)}
+.sheet-nav .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 4px 4px}
+.sheet-nav .row .pill{grid-column:1/-1;justify-content:center}
+
+/* ===== Hero ===== */
+.hero{padding-top:clamp(20px,4vw,48px);padding-bottom:clamp(40px,6vw,80px);position:relative}
+.hero-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(46px,6.6vw,88px);line-height:1.02;letter-spacing:-.015em;text-wrap:wrap}
+[dir="rtl"] .hero h1{font-size:clamp(40px,5.6vw,74px);line-height:1.3}
+.hero h1 .hl{background:linear-gradient(var(--sun),var(--sun)) no-repeat;background-size:0% .3em;background-position:0 88%;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding-inline:.04em;transition:background-size 1s var(--ease) .5s}
+[dir="rtl"] .hero h1 .hl{background-position:100% 88%}
+.ready .hero h1 .hl{background-size:100% .3em}
+.hero p{font-size:clamp(17px,1.6vw,20px);color:var(--ink-2);max-width:42ch;margin-top:22px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:30px;font-size:14px;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:22px;height:6px;border-radius:3px;background:var(--c)}
+.map{position:relative;border-radius:32px;overflow:hidden;background:var(--water);box-shadow:var(--shadow);aspect-ratio:1/1;max-height:640px}
+.map svg{width:100%;height:100%}
+.map .tag{position:absolute;inset-inline-start:16px;inset-block-end:16px;background:var(--card);border-radius:14px;padding:10px 14px;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:10px;box-shadow:0 8px 20px -10px rgba(14,42,48,.4);max-width:calc(100% - 32px)}
+.map .tag b{font-family:var(--head);font-size:22px;line-height:1;color:var(--coral)}
+.ln{fill:none;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.ln-draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
+.ready .ln-draw{animation:draw 1.6s var(--ease) forwards;animation-delay:var(--dl,.3s)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.stn circle{fill:var(--card);stroke:var(--ink);stroke-width:3.5}
+.stn text{font-family:var(--head);font-weight:700;font-size:17px;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:5px;stroke-linejoin:round}
+.hub-ring{transform-origin:center;transform-box:fill-box;animation:ring 2.4s ease-out infinite}
+@keyframes ring{0%{transform:scale(.6);opacity:.7}100%{transform:scale(2.2);opacity:0}}
+.water-lbl{font-family:var(--head);font-weight:600;font-size:18px;fill:var(--water-ink);letter-spacing:.2em}
+[dir="rtl"] .water-lbl{letter-spacing:0}
+.veh{opacity:0}
+.ready .veh{opacity:1;transition:opacity .6s 1.8s}
+
+/* ===== Explainer: hub & spoke ===== */
+.explain{background:var(--soft)}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.15fr) auto minmax(0,1fr);gap:14px;align-items:center;margin-top:52px}
+.node{background:var(--card);border-radius:28px;padding:26px;text-align:center;box-shadow:0 16px 40px -28px rgba(14,42,48,.5);height:100%;display:flex;flex-direction:column;align-items:center}
+.node .art{width:100%;max-width:200px;height:130px;margin-bottom:14px}
+.node .art svg{width:100%;height:100%}
+.node h3{font-size:24px}
+.node p{color:var(--ink-2);font-size:15.5px;margin-top:6px;max-width:28ch}
+.node.mid{background:var(--ink);color:var(--bg);padding:30px 26px}
+.node.mid h3{color:var(--bg)}
+.node.mid p{color:color-mix(in srgb,var(--bg) 72%,transparent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.chips span{font-size:13.5px;font-weight:600;padding:7px 12px;border-radius:999px;background:color-mix(in srgb,var(--bg) 12%,transparent);color:var(--bg);display:inline-flex;align-items:center;gap:7px}
+.chips span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.arrow{width:64px;height:24px;color:var(--ink-2)}
+.arrow svg{width:100%;height:100%}
+.arrow path.dash{stroke-dasharray:6 7;animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-13}}
+[dir="rtl"] .arrow svg{transform:scaleX(-1)}
+.flow-note{margin-top:36px;text-align:center;font-size:15px;color:var(--ink-2)}
+.flow-note b{color:var(--ink)}
+
+/* ===== Story route ===== */
+.route{position:relative;margin-top:60px;padding-inline-start:84px}
+.track{position:absolute;inset-inline-start:32px;top:10px;bottom:10px;width:10px;border-radius:5px;background:var(--line)}
+.track .fill{position:absolute;inset-inline:0;top:0;height:var(--p,0%);border-radius:5px;background:linear-gradient(var(--coral),var(--violet) 50%,var(--teal))}
+.bus{position:absolute;inset-inline-start:13px;top:var(--p,0%);width:48px;height:48px;transform:translateY(-24px);border-radius:16px;background:var(--sun);display:grid;place-items:center;box-shadow:0 10px 20px -8px rgba(0,0,0,.4);z-index:2}
+.bus svg{width:32px;height:32px}
+.stop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(28px,4vw,48px);position:relative}
+.stop::before{content:"";position:absolute;inset-inline-start:-63px;top:50%;width:30px;height:30px;margin-top:-15px;border-radius:50%;background:var(--bg);border:7px solid var(--line-2);transition:border-color .4s,transform .4s var(--ease)}
+.stop.on::before{border-color:var(--c);transform:scale(1.12)}
+.stop .num{font-family:var(--head);font-weight:800;font-size:15px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);display:inline-flex;padding:4px 12px;border-radius:999px}
+.stop h3{font-size:clamp(26px,3vw,38px);margin-top:12px}
+.stop p{color:var(--ink-2);margin-top:10px;max-width:40ch}
+.scene{border-radius:28px;background:var(--t);aspect-ratio:16/11;overflow:hidden;position:relative}
+.scene svg{width:100%;height:100%}
+.s-in{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .7s var(--ease)}
+.stop.on .s-in{opacity:1;transform:none}
+.stop.on .s-in.d1{transition-delay:.15s}.stop.on .s-in.d2{transition-delay:.3s}.stop.on .s-in.d3{transition-delay:.45s}.stop.on .s-in.d4{transition-delay:.6s}
+.van{transform:translateX(-260px);transition:transform 1.6s var(--ease) .2s}
+.stop.on .van{transform:none}
+.ok{opacity:0;transform:scale(.4);transform-box:fill-box;transform-origin:center;transition:opacity .3s,transform .5s var(--ease)}
+.stop.on .ok{opacity:1;transform:none}
+.stop.on .ok.k1{transition-delay:.5s}.stop.on .ok.k2{transition-delay:.75s}.stop.on .ok.k3{transition-delay:1s}.stop.on .ok.k4{transition-delay:1.25s}
+.grow{transform:scaleX(.6);transform-origin:left;transform-box:fill-box;transition:transform 1.2s var(--ease) .5s}
+.stop.on .grow{transform:none}
+
+/* ===== Durations ===== */
+.dur{margin-top:48px;background:var(--card);border-radius:28px;padding:clamp(20px,3vw,36px);border:1px solid var(--line)}
+.axis{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));margin-inline-start:var(--lab);font-size:12.5px;color:var(--muted);border-bottom:1px dashed var(--line-2);padding-bottom:8px}
+.drow{display:grid;grid-template-columns:var(--lab) minmax(0,1fr);align-items:center;gap:0;padding-block:16px;border-bottom:1px solid var(--line)}
+.drow:last-child{border-bottom:0}
+.dur{--lab:220px}
+.dl b{display:block;font-family:var(--head);font-size:20px;font-weight:700;line-height:1.2}
+.dl span{font-size:14px;color:var(--ink-2)}
+.dtrack{position:relative;height:46px}
+.dbar{min-width:46px;position:absolute;inset-block:0;inset-inline-start:var(--x);width:var(--w);border-radius:14px;background:var(--c);display:flex;align-items:center;gap:3px;padding-inline:12px;overflow:hidden;transform:scaleX(0);transform-origin:var(--to,left);transition:transform 1.1s var(--ease) var(--dl,0s)}
+[dir="rtl"] .dbar{--to:right}
+.dur.in .dbar{transform:none}
+.dbar svg{width:14px;height:24px;flex:none;color:#fff}
+.dbar em{font-style:normal;color:#fff;font-weight:700;font-size:13.5px;margin-inline-start:8px;white-space:nowrap}
+
+/* ===== Portal ===== */
+.portal{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,6vw,90px);align-items:center}
+.ticks{margin-top:30px;display:grid;gap:14px}
+.ticks div{display:flex;gap:14px;align-items:flex-start}
+.ticks i{width:30px;height:30px;border-radius:10px;background:var(--c);display:grid;place-items:center;flex:none;color:#fff}
+.ticks i svg{width:16px;height:16px}
+.ticks b{display:block;font-weight:600}
+.ticks span{color:var(--ink-2);font-size:15.5px}
+.phone-wrap{display:grid;place-items:center;position:relative;padding:20px 0}
+.phone-wrap::before{content:"";position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:var(--teal-t)}
+.phone{position:relative;width:min(310px,80vw);aspect-ratio:9/18.6;border-radius:46px;background:#0A1518;padding:11px;box-shadow:var(--shadow)}
+.scr{height:100%;border-radius:36px;background:var(--bg);overflow:hidden;display:flex;flex-direction:column;font-size:13px}
+.isl{width:90px;height:24px;border-radius:14px;background:#0A1518;margin:9px auto 4px;flex:none}
+.scr .hd{padding:10px 18px 6px;font-family:var(--head);font-weight:700;font-size:21px;line-height:1.2}
+.scr .hd small{display:block;font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:500;font-size:12px;color:var(--muted)}
+.mini-map{margin:6px 14px;height:110px;border-radius:18px;background:var(--water);overflow:hidden;flex:none}
+.mini-map svg{width:100%;height:100%}
+.crew{margin:8px 14px 0;padding:12px;border-radius:16px;background:var(--soft);display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}
+.crew .dot{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.crew b{font-weight:600;font-size:13.5px;display:block;line-height:1.3}
+.crew small{font-size:11.5px;color:var(--muted)}
+.crew .st{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c);white-space:nowrap}
+.scr .ask{margin:auto 14px 16px;padding:12px 14px;border-radius:16px;background:var(--ink);color:var(--bg);font-size:12.5px;line-height:1.45}
+.scr .ask b{display:block;font-size:11px;opacity:.65;font-weight:600;margin-bottom:3px}
+
+/* ===== FAQ ===== */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,90px)}
+.qs{display:grid;gap:10px}
+.q{background:var(--soft);border-radius:20px;overflow:hidden}
+.q button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;text-align:start;font-weight:600;font-size:17px;min-height:56px}
+.q .pm{width:30px;height:30px;border-radius:50%;background:var(--card);position:relative;flex:none;transition:transform .35s var(--ease),background-color .3s}
+.q .pm::before,.q .pm::after{content:"";position:absolute;inset:0;margin:auto;width:12px;height:2.4px;border-radius:2px;background:var(--ink)}
+.q .pm::after{transform:rotate(90deg);transition:transform .35s var(--ease)}
+.q.open .pm{transform:rotate(180deg);background:var(--teal)}
+.q.open .pm::before,.q.open .pm::after{background:#fff}
+.q.open .pm::after{transform:rotate(0)}
+.q .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
+.q.open .a{grid-template-rows:1fr}
+.q .a>div{overflow:hidden}
+.q .a p{padding:0 22px 20px;color:var(--ink-2);max-width:62ch}
+
+/* ===== Contact ===== */
+.contact{background:var(--ink);color:var(--bg);border-radius:40px;padding:clamp(32px,6vw,72px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);position:relative;overflow:hidden}
+.contact h2{color:var(--bg)}
+.contact .intro{color:color-mix(in srgb,var(--bg) 72%,transparent)}
+.contact .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.contact .btn-soft{background:color-mix(in srgb,var(--bg) 12%,transparent);color:var(--bg)}
+.contact .deco{position:absolute;inset-inline-end:-40px;inset-block-start:-40px;width:260px;opacity:.9;pointer-events:none}
+.c-lines{margin-top:34px;display:grid;gap:12px;font-size:15.5px}
+.c-lines div{display:flex;gap:12px;align-items:center;color:color-mix(in srgb,var(--bg) 85%,transparent)}
+.c-lines svg{width:20px;height:20px;flex:none;opacity:.75}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.cform{background:var(--bg);color:var(--ink);border-radius:26px;padding:clamp(20px,3vw,30px);display:grid;gap:14px;position:relative;align-self:start;z-index:1}
+.cform h3{font-size:24px}
+.cform label{display:grid;gap:6px;font-size:13.5px;font-weight:500;color:var(--ink-2)}
+.cform input,.cform textarea,.form input,.form select{width:100%;min-height:50px;border-radius:14px;border:1.5px solid var(--line-2);background:var(--soft);padding:0 14px;font-size:16px;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.cform textarea{min-height:96px;padding-top:12px;resize:vertical}
+.cform input:focus,.cform textarea:focus,.form input:focus,.form select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px var(--teal-t)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.sent{position:absolute;inset:0;border-radius:26px;background:var(--bg);display:grid;place-items:center;text-align:center;padding:28px;opacity:0;pointer-events:none;transition:opacity .4s}
+.cform.done .sent{opacity:1;pointer-events:auto}
+.okc{width:64px;height:64px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;margin:0 auto 14px}
+.okc svg{width:30px;height:30px}
+
+footer{padding:40px 0 48px;font-size:14px;color:var(--muted)}
+.foot{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between}
+.foot .logo{font-size:22px;color:var(--ink)}
+.foot .logo svg{width:30px;height:30px}
+.foot nav{display:flex;flex-wrap:wrap;gap:18px}
+.foot a:hover{color:var(--ink)}
+.foot b{color:var(--ink-2);font-weight:600}
+
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* ===== Modal ===== */
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:end center;visibility:hidden}
+@media (min-width:640px){.modal{place-items:center;padding:20px}}
+.modal.open{visibility:visible}
+.scrim{position:absolute;inset:0;background:rgba(5,15,18,.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;transition:opacity .3s}
+.modal.open .scrim{opacity:1}
+.sheet{position:relative;width:min(520px,100%);max-height:92dvh;overflow:auto;background:var(--card);border-radius:30px 30px 0 0;padding:14px clamp(20px,4vw,32px) 30px;transform:translateY(100%);transition:transform .5s var(--ease)}
+@media (min-width:640px){.sheet{border-radius:30px;transform:translateY(30px) scale(.97);opacity:0;transition:transform .5s var(--ease),opacity .3s}}
+.modal.open .sheet{transform:none;opacity:1}
+.grab{width:44px;height:5px;border-radius:3px;background:var(--line-2);margin:0 auto 14px}
+@media (min-width:640px){.grab{display:none}}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.close{width:44px;height:44px;border-radius:14px;background:var(--soft);display:grid;place-items:center;flex:none}
+.close svg{width:18px;height:18px}
+.sheet h2{font-size:clamp(28px,4vw,34px)}
+.sheet .sub{color:var(--ink-2);margin-top:6px;font-size:15.5px}
+.form{display:grid;gap:14px;margin-top:20px}
+.form label{display:grid;gap:6px;font-size:13.5px;font-weight:500;color:var(--ink-2)}
+.form .btn{width:100%;margin-top:6px}
+.lnk{font-size:14.5px;font-weight:600;color:var(--teal);justify-self:end}
+.pane[hidden]{display:none}
+.okpane{text-align:center;padding:20px 0 6px}
+.badge{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:6px 14px;border-radius:999px;font-weight:600;font-size:13.5px;background:var(--sun-t);color:var(--ink)}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sun)}
+.pnote{margin-top:14px;font-size:14px;color:var(--muted);text-align:center}
+
+.chip{position:fixed;z-index:60;inset-block-end:14px;inset-inline-start:14px;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 28px);background:var(--card);color:var(--ink-2);font-size:12.5px;padding:6px 6px 6px 14px;border-radius:14px;box-shadow:var(--shadow);border:1px solid var(--line)}
+[dir="rtl"] .chip{padding:6px 14px 6px 6px}
+.chip button{width:30px;height:30px;border-radius:10px;background:var(--soft);display:grid;place-items:center;flex:none}
+.chip button svg{width:12px;height:12px}
+.chip.hide{display:none}
+
+::view-transition-old(root),::view-transition-new(root){animation-duration:.5s}
+
+/* ===== Responsive ===== */
+@media (max-width:1000px){
+  .nav,.acts .btn,.acts .pill{display:none}
+  .burger{display:grid}
+  .hero-grid,.portal,.faq,.contact{grid-template-columns:minmax(0,1fr)}
+  .map{max-height:none}
+  .flow{grid-template-columns:minmax(0,1fr);justify-items:center}
+  .flow .node{width:min(440px,100%)}
+  .arrow{transform:rotate(90deg);width:48px}
+  [dir="rtl"] .arrow{transform:rotate(90deg)}
+  .phone-wrap{order:-1}
+}
+@media (max-width:760px){
+  .route{padding-inline-start:58px}
+  .track{inset-inline-start:18px;width:8px}
+  .bus{inset-inline-start:2px;width:40px;height:40px;border-radius:13px;transform:translateY(-20px)}
+  .bus svg{width:26px;height:26px}
+  .stop{grid-template-columns:minmax(0,1fr);gap:18px}
+  .stop::before{inset-inline-start:-48px;top:24px;margin-top:0;width:26px;height:26px;border-width:6px}
+  .stop .scene{order:2}
+  .dur{--lab:0px}
+  .drow{grid-template-columns:minmax(0,1fr);gap:10px}
+  .axis{margin-inline-start:0}
+  .axis span:nth-child(even){visibility:hidden}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .contact{border-radius:30px}
+  .contact .deco{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+  .ln-draw{stroke-dashoffset:0}.veh{opacity:1}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="wk" viewBox="0 0 20 34"><path d="M2.5 9a7.5 7.5 0 0 1 15 0h2v2.4H.5V9z" fill="var(--sun)"/><circle cx="10" cy="15.5" r="4.3" fill="var(--skin)"/><path d="M2 34v-7a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v7z" fill="currentColor"/></symbol>
+    <symbol id="busI" viewBox="0 0 32 32"><rect x="3" y="7" width="26" height="16" rx="4" fill="#0E2A30"/><rect x="6" y="10" width="6" height="5" rx="1.2" fill="#fff"/><rect x="13.5" y="10" width="6" height="5" rx="1.2" fill="#fff"/><rect x="21" y="10" width="5" height="5" rx="1.2" fill="#fff"/><circle cx="9.5" cy="24" r="3" fill="#0E2A30" stroke="#FFC531" stroke-width="1.5"/><circle cx="22.5" cy="24" r="3" fill="#0E2A30" stroke="#FFC531" stroke-width="1.5"/></symbol>
+  </defs>
+</svg>
+
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a href="#home" class="logo" aria-label="Home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="var(--logo)"/><path d="M9 28V17l11 8 11-8v11" fill="none" stroke="var(--sun)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="14" r="3.4" fill="var(--coral)"/><circle cx="31" cy="14" r="3.4" fill="var(--teal)"/></svg>
+      <span data-i18n="brand">Masar</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#what" data-i18n="nav.what">What we do</a>
+      <a href="#how" data-i18n="nav.how">How it works</a>
+      <a href="#time" data-i18n="nav.time">Durations</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <div class="acts">
+      <div class="pill" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="ar" aria-pressed="false">ع</button></div>
+      <div class="pill" role="group" aria-label="Theme"><button data-theme-set="light" aria-pressed="true" aria-label="Light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button><button data-theme-set="dark" aria-pressed="false" aria-label="Dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button></div>
+      <button class="btn btn-soft sm" data-open="signin" data-i18n="cta.signin">Sign in</button>
+      <button class="btn btn-main sm" data-open="register" data-i18n="cta.register">Register</button>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+  </div>
+  <div class="sheet-nav" id="sheetNav">
+    <a href="#what" style="--c:var(--coral)" data-i18n="nav.what">What we do</a>
+    <a href="#how" style="--c:var(--violet)" data-i18n="nav.how">How it works</a>
+    <a href="#time" style="--c:var(--teal)" data-i18n="nav.time">Durations</a>
+    <a href="#faq" style="--c:var(--sun)" data-i18n="nav.faq">FAQ</a>
+    <a href="#contact" style="--c:var(--coral)" data-i18n="nav.contact">Contact</a>
+    <div class="row">
+      <div class="pill" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">English</button><button data-lang="ar" aria-pressed="false">العربية</button></div>
+      <div class="pill" role="group" aria-label="Theme" style="grid-column:1/-1;justify-content:center"><button data-theme-set="light" aria-pressed="true" data-i18n="th.light">Light</button><button data-theme-set="dark" aria-pressed="false" data-i18n="th.dark">Dark</button></div>
+      <button class="btn btn-soft" data-open="signin" data-i18n="cta.signin">Sign in</button>
+      <button class="btn btn-main" data-open="register" data-i18n="cta.register">Register</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <h1><span data-i18n="h.a">Your site,</span> <span class="hl" data-i18n="h.b">fully crewed.</span></h1>
+      <p data-i18n="h.sub">We supply construction workers to contractors across the Eastern Province. You tell us how many people, where and for how long. We bring the crew to your site, every day, until the job is done.</p>
+      <div class="ctas">
+        <button class="btn btn-coral" data-open="register" data-i18n="cta.registerCo">Register your company</button>
+        <a class="btn btn-soft" href="#how" data-i18n="cta.see">See how it works</a>
+      </div>
+      <div class="legend" aria-hidden="true">
+        <span style="--c:var(--coral)"><i></i><span data-i18n="lg.n">North line</span></span>
+        <span style="--c:var(--teal)"><i></i><span data-i18n="lg.c">Coast line</span></span>
+        <span style="--c:var(--violet)"><i></i><span data-i18n="lg.s">South line</span></span>
+      </div>
+    </div>
+    <div class="map" dir="ltr">
+      <svg viewBox="0 0 600 600" role="img" aria-labelledby="mapT"><title id="mapT">Map of crews travelling from our base to sites in the Eastern Province</title>
+        <path d="M0 0H335L305 70L322 130L372 160L425 178L398 214L372 238L378 284L392 330L402 380L436 452L478 540L520 600H0Z" fill="var(--land)"/>
+        <ellipse cx="478" cy="378" rx="15" ry="28" fill="var(--land)"/>
+        <text class="water-lbl" x="470" y="110" text-anchor="middle" data-i18n="map.gulf">ARABIAN GULF</text>
+        <g stroke="var(--road)" stroke-width="3" fill="none" opacity=".9"><path d="M60 600L180 380L330 300"/><path d="M0 250L330 300"/><path d="M250 0L300 110"/></g>
+        <path id="L1" class="ln ln-draw" style="--len:330;--dl:.3s" stroke="var(--coral)" d="M330 300L362 268V205L312 155V112"/>
+        <path id="L1b" class="ln ln-draw" style="--len:80;--dl:1.2s" stroke="var(--coral)" d="M362 225L405 190"/>
+        <path id="L2" class="ln ln-draw" style="--len:120;--dl:.5s" stroke="var(--teal)" d="M330 300L385 355"/>
+        <path id="L3" class="ln ln-draw" style="--len:290;--dl:.7s" stroke="var(--violet)" d="M330 300V365L250 445V530"/>
+        <g class="veh"><g><use href="#busI" x="-14" y="-14" width="28" height="28"/><animateMotion dur="7s" repeatCount="indefinite" keyPoints="0;1;1;0;0" keyTimes="0;.42;.5;.92;1" calcMode="linear"><mpath href="#L1"/></animateMotion></g></g>
+        <g class="veh"><g><use href="#busI" x="-14" y="-14" width="28" height="28"/><animateMotion dur="5s" begin="1s" repeatCount="indefinite" keyPoints="0;1;1;0;0" keyTimes="0;.4;.5;.9;1" calcMode="linear"><mpath href="#L2"/></animateMotion></g></g>
+        <g class="veh"><g><use href="#busI" x="-14" y="-14" width="28" height="28"/><animateMotion dur="8s" begin="2s" repeatCount="indefinite" keyPoints="0;1;1;0;0" keyTimes="0;.42;.5;.92;1" calcMode="linear"><mpath href="#L3"/></animateMotion></g></g>
+        <g class="stn"><circle cx="312" cy="112" r="9"/><text x="290" y="117" text-anchor="end" data-i18n="c.jub">Jubail</text></g>
+        <g class="stn"><circle cx="405" cy="190" r="9"/><text x="405" y="168" text-anchor="middle" data-i18n="c.ras">Ras Tanura</text></g>
+        <g class="stn"><circle cx="362" cy="240" r="9"/><text x="340" y="245" text-anchor="end" data-i18n="c.qat">Qatif</text></g>
+        <g class="stn"><circle cx="385" cy="355" r="9"/><text x="402" y="360" text-anchor="start" data-i18n="c.kho">Al Khobar</text></g>
+        <g class="stn"><circle cx="330" cy="365" r="9"/><text x="308" y="370" text-anchor="end" data-i18n="c.dha">Dhahran</text></g>
+        <g class="stn"><circle cx="250" cy="445" r="9"/><text x="228" y="450" text-anchor="end" data-i18n="c.abq">Abqaiq</text></g>
+        <g class="stn"><circle cx="250" cy="530" r="9"/><text x="272" y="535" text-anchor="start" data-i18n="c.ahs">Al-Ahsa</text></g>
+        <circle class="hub-ring" cx="330" cy="300" r="22" fill="var(--sun)"/>
+        <circle cx="330" cy="300" r="20" fill="var(--ink)" stroke="var(--sun)" stroke-width="5"/>
+        <path d="M321 305v-7l9 6 9-6v7" fill="none" stroke="var(--sun)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="stn"><text x="300" y="296" text-anchor="end" data-i18n="c.base">Our base, Dammam</text></g>
+      </svg>
+      <div class="tag"><b>7</b><span data-i18n="map.tag">cities our crews reach every day</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band explain" id="what">
+  <div class="wrap">
+    <div class="kick rv" style="--c:var(--coral)"><i></i><span data-i18n="w.k">What we do</span></div>
+    <h2 class="h2 rv" data-i18n="w.t">You build. We bring the people.</h2>
+    <p class="intro rv" data-i18n="w.sub">Manpower supply means you get a ready crew without hiring, housing or managing workers yourself. Here is how the three sides fit together.</p>
+    <div class="flow">
+      <div class="node rv">
+        <div class="art"><svg viewBox="0 0 200 130"><rect x="40" y="30" width="70" height="90" rx="6" fill="var(--violet-t)" stroke="var(--violet)" stroke-width="3"/><g fill="var(--violet)"><rect x="52" y="44" width="14" height="12" rx="2"/><rect x="84" y="44" width="14" height="12" rx="2"/><rect x="52" y="66" width="14" height="12" rx="2"/><rect x="84" y="66" width="14" height="12" rx="2"/><rect x="66" y="92" width="18" height="28" rx="2"/></g><rect x="118" y="54" width="46" height="66" rx="6" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/><path d="M128 72h26M128 84h20M128 96h24" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><circle cx="141" cy="108" r="4" fill="var(--coral)"/></svg></div>
+        <h3 data-i18n="w.n1">Your company</h3>
+        <p data-i18n="w.n1d">Tell us how many workers, which site and which dates. That's your whole job.</p>
+      </div>
+      <div class="arrow" aria-hidden="true"><svg viewBox="0 0 64 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path class="dash" d="M2 12h50"/><path d="M48 5l9 7-9 7"/></svg></div>
+      <div class="node mid rv">
+        <div class="art"><svg viewBox="0 0 200 130"><circle cx="100" cy="65" r="50" fill="none" stroke="var(--sun)" stroke-width="3" stroke-dasharray="4 8"/><circle cx="100" cy="65" r="30" fill="var(--sun)"/><path d="M86 72V58l14 10 14-10v14" fill="none" stroke="#0E2A30" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="65" r="9" fill="var(--coral)"/><circle cx="150" cy="65" r="9" fill="var(--teal)"/><circle cx="100" cy="15" r="9" fill="var(--violet)"/><circle cx="100" cy="115" r="9" fill="var(--bg)"/></svg></div>
+        <h3 data-i18n="brand">Masar</h3>
+        <p data-i18n="w.n2d">We do the people side, from start to finish.</p>
+        <div class="chips">
+          <span style="--c:var(--coral)" data-i18n="w.c1">Find workers</span>
+          <span style="--c:var(--teal)" data-i18n="w.c2">Check papers and safety</span>
+          <span style="--c:var(--violet)" data-i18n="w.c3">Schedule crews</span>
+          <span style="--c:var(--sun)" data-i18n="w.c4">Transport to site</span>
+          <span style="--c:var(--coral)" data-i18n="w.c5">Replace absences</span>
+        </div>
+      </div>
+      <div class="arrow" aria-hidden="true"><svg viewBox="0 0 64 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path class="dash" d="M2 12h50"/><path d="M48 5l9 7-9 7"/></svg></div>
+      <div class="node rv">
+        <div class="art"><svg viewBox="0 0 200 130" style="color:var(--body)"><path d="M20 120h160" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><path d="M130 120V30h40v90" fill="none" stroke="var(--teal)" stroke-width="3"/><path d="M130 50h40M130 70h40M130 90h40M130 30l40 20M170 50l-40 20M130 70l40 20" stroke="var(--teal)" stroke-width="2"/><use href="#wk" x="26" y="74" width="26" height="44"/><use href="#wk" x="54" y="70" width="26" height="48"/><use href="#wk" x="82" y="74" width="26" height="44"/><use href="#wk" x="104" y="80" width="22" height="38"/></svg></div>
+        <h3 data-i18n="w.n3">Your site</h3>
+        <p data-i18n="w.n3d">A ready crew arrives every morning, for as long as you need them.</p>
+      </div>
+    </div>
+    <p class="flow-note rv" data-i18n="w.note">You deal with one company and one contact. We deal with everything else.</p>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <div class="kick rv" style="--c:var(--violet)"><i></i><span data-i18n="r.k">How it works</span></div>
+    <h2 class="h2 rv" data-i18n="r.t">From your request to a crew on site.</h2>
+    <div class="route" id="route">
+      <div class="track"><div class="fill"></div></div>
+      <div class="bus" aria-hidden="true"><svg><use href="#busI"/></svg></div>
+
+      <div class="stop" style="--c:var(--coral);--t:var(--coral-t)">
+        <div><span class="num" data-i18n="r.s1n">Step 1</span><h3 data-i18n="r.s1">You send a request</h3><p data-i18n="r.s1d">Open the portal on your phone, choose the number of workers, the site and the dates. Or just type it to the assistant, in Arabic or English.</p></div>
+        <div class="scene"><svg viewBox="0 0 320 220">
+          <rect class="s-in" x="104" y="20" width="112" height="196" rx="20" fill="var(--card)" stroke="var(--ink)" stroke-width="4"/>
+          <rect class="s-in d1" x="118" y="52" width="84" height="22" rx="7" fill="var(--soft)"/><text class="s-in d1" x="160" y="67" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)" font-family="inherit" data-i18n="sc.w">Workers: 20</text>
+          <rect class="s-in d2" x="118" y="80" width="84" height="22" rx="7" fill="var(--soft)"/><text class="s-in d2" x="160" y="95" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)" font-family="inherit" data-i18n="sc.s">Al Khobar</text>
+          <rect class="s-in d3" x="118" y="108" width="84" height="22" rx="7" fill="var(--soft)"/><text class="s-in d3" x="160" y="123" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--ink)" font-family="inherit" data-i18n="sc.d">1 Jan – 31 Mar</text>
+          <rect class="s-in d4" x="118" y="170" width="84" height="26" rx="9" fill="var(--coral)"/><text class="s-in d4" x="160" y="187" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle" font-family="inherit" data-i18n="sc.send">Send</text>
+          <g class="s-in d3"><rect x="212" y="26" width="96" height="52" rx="14" fill="var(--ink)"/><path d="M224 78l-6 10 14-10z" fill="var(--ink)"/><text x="260" y="48" font-size="11" font-weight="700" fill="var(--bg)" text-anchor="middle" font-family="inherit" data-i18n="sc.bub">20 workers</text><text x="260" y="64" font-size="11" font-weight="600" fill="var(--bg)" text-anchor="middle" font-family="inherit" data-i18n="sc.bub2">3 months</text></g>
+          <g class="s-in d2" style="color:var(--body)"><use href="#wk" x="34" y="128" width="46" height="78"/></g>
+        </svg></div>
+      </div>
+
+      <div class="stop" style="--c:var(--violet);--t:var(--violet-t)">
+        <div><span class="num" data-i18n="r.s2n">Step 2</span><h3 data-i18n="r.s2">We pick your crew</h3><p data-i18n="r.s2d">Our team chooses workers who are free for your full period, checked and ready, then confirms the crew with you.</p></div>
+        <div class="scene"><svg viewBox="0 0 320 220" style="color:var(--body)">
+          <g id="pick"></g>
+          <rect x="196" y="40" width="104" height="140" rx="20" fill="var(--card)" stroke="var(--violet)" stroke-width="3" stroke-dasharray="7 6"/>
+          <text x="248" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="var(--violet)" font-family="inherit" data-i18n="sc.crew">Your crew</text>
+          <g class="ok k1"><circle cx="226" cy="98" r="18" fill="var(--violet-t)"/><use href="#wk" x="216" y="84" width="20" height="32"/></g>
+          <g class="ok k2"><circle cx="270" cy="98" r="18" fill="var(--violet-t)"/><use href="#wk" x="260" y="84" width="20" height="32"/></g>
+          <g class="ok k3"><circle cx="226" cy="146" r="18" fill="var(--violet-t)"/><use href="#wk" x="216" y="132" width="20" height="32"/></g>
+          <g class="ok k4"><circle cx="270" cy="146" r="18" fill="var(--violet-t)"/><use href="#wk" x="260" y="132" width="20" height="32"/></g>
+          <path d="M168 110h18" stroke="var(--violet)" stroke-width="3" stroke-linecap="round"/><path d="M182 103l7 7-7 7" fill="none" stroke="var(--violet)" stroke-width="3" stroke-linecap="round"/>
+        </svg></div>
+      </div>
+
+      <div class="stop" style="--c:var(--sun);--t:var(--sun-t)">
+        <div><span class="num" style="color:#A87700" data-i18n="r.s3n">Step 3</span><h3 data-i18n="r.s3">The crew arrives on site</h3><p data-i18n="r.s3d">Workers are brought to your site, ready to start. If someone can't make it, we send a replacement.</p></div>
+        <div class="scene"><svg viewBox="0 0 320 220" style="color:var(--body)">
+          <rect x="0" y="176" width="320" height="44" fill="var(--road)" opacity=".9"/><path d="M0 198h320" stroke="var(--line-2)" stroke-width="3" stroke-dasharray="16 14"/>
+          <g fill="none" stroke="var(--ink)" stroke-width="3"><path d="M206 176V60h80v116"/><path d="M206 100h80M206 138h80M206 60l80 40M286 100l-80 38"/></g>
+          <g stroke="var(--ink)" stroke-width="3" fill="none"><path d="M296 176V20M296 24H160M296 24l-30-14"/><path d="M180 24v40"/></g><rect x="170" y="64" width="20" height="14" rx="2" fill="var(--sun)" stroke="var(--ink)" stroke-width="2.5"/>
+          <g class="van"><rect x="30" y="122" width="132" height="54" rx="14" fill="var(--sun)" stroke="var(--ink)" stroke-width="3"/><g fill="var(--card)" stroke="var(--ink)" stroke-width="2"><rect x="44" y="132" width="24" height="18" rx="4"/><rect x="74" y="132" width="24" height="18" rx="4"/><rect x="104" y="132" width="24" height="18" rx="4"/><rect x="134" y="132" width="18" height="18" rx="4"/></g><circle cx="60" cy="178" r="11" fill="var(--ink)"/><circle cx="134" cy="178" r="11" fill="var(--ink)"/><circle cx="60" cy="178" r="4" fill="var(--sun)"/><circle cx="134" cy="178" r="4" fill="var(--sun)"/></g>
+          <g class="ok k3"><use href="#wk" x="170" y="132" width="24" height="42"/></g><g class="ok k4"><use href="#wk" x="190" y="134" width="22" height="40"/></g>
+        </svg></div>
+      </div>
+
+      <div class="stop" style="--c:var(--teal);--t:var(--teal-t)">
+        <div><span class="num" data-i18n="r.s4n">Step 4</span><h3 data-i18n="r.s4">You stay in control</h3><p data-i18n="r.s4d">See every crew and end date in one place. Extend, add workers or finish early with a tap, and we confirm.</p></div>
+        <div class="scene"><svg viewBox="0 0 320 220">
+          <rect x="24" y="30" width="272" height="160" rx="18" fill="var(--card)" stroke="var(--line-2)" stroke-width="2"/>
+          <g font-family="inherit" font-size="10.5" fill="var(--muted)" font-weight="600" text-anchor="middle"><text x="112" y="54" data-i18n="sc.m1">Jan</text><text x="168" y="54" data-i18n="sc.m2">Feb</text><text x="224" y="54" data-i18n="sc.m3">Mar</text><text x="272" y="54" data-i18n="sc.m4">Apr</text></g>
+          <g font-family="inherit" font-size="10.5" fill="var(--ink)" font-weight="700" text-anchor="middle"><text x="62" y="88" data-i18n="sc.r1">Tower A</text><text x="62" y="124" data-i18n="sc.r2">Villas</text><text x="62" y="160" data-i18n="sc.r3">Road works</text></g>
+          <rect x="96" y="74" width="150" height="20" rx="8" fill="var(--teal)" class="grow"/>
+          <rect x="130" y="110" width="110" height="20" rx="8" fill="var(--violet)"/>
+          <rect x="96" y="146" width="80" height="20" rx="8" fill="var(--coral)"/>
+          <g class="s-in d4"><rect x="150" y="168" width="150" height="34" rx="12" fill="var(--ink)"/><circle cx="168" cy="185" r="6" fill="var(--teal)"/><text x="236" y="189" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--bg)" font-family="inherit" data-i18n="sc.ext">Extended to 15 Apr</text></g>
+        </svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band explain" id="time">
+  <div class="wrap">
+    <div class="kick rv" style="--c:var(--teal)"><i></i><span data-i18n="t.k">Durations</span></div>
+    <h2 class="h2 rv" data-i18n="t.t">A few days or the whole project.</h2>
+    <p class="intro rv" data-i18n="t.sub">Crews scale with your schedule. Three typical examples:</p>
+    <div class="dur" id="dur">
+      <div class="axis" aria-hidden="true" id="axis"></div>
+      <div class="drow"><div class="dl"><b data-i18n="t.r1">Short job</b><span data-i18n="t.r1d">8 workers, 1 month</span></div><div class="dtrack"><div class="dbar" style="--x:1%;--w:8.3%;--c:var(--coral)"><svg><use href="#wk"/></svg><svg><use href="#wk"/></svg></div></div></div>
+      <div class="drow"><div class="dl"><b data-i18n="t.r2">Phase support</b><span data-i18n="t.r2d">25 workers, 3 months</span></div><div class="dtrack"><div class="dbar" style="--x:12%;--w:25%;--c:var(--violet);--dl:.2s"><svg><use href="#wk"/></svg><svg><use href="#wk"/></svg><svg><use href="#wk"/></svg><svg><use href="#wk"/></svg><em data-i18n="t.e2">25</em></div></div></div>
+      <div class="drow"><div class="dl"><b data-i18n="t.r3">Full project</b><span data-i18n="t.r3d">60 workers, 10 months</span></div><div class="dtrack"><div class="dbar" style="--x:8%;--w:83.3%;--c:var(--teal);--dl:.4s"><svg><use href="#wk"/></svg><svg><use href="#wk"/></svg><svg><use href="#wk"/></svg><svg><use href="#wk"/></svg><svg><use href="#wk"/></svg><svg><use href="#wk"/></svg><em data-i18n="t.e3">60 workers on site</em></div></div></div>
+    </div>
+    <p class="flow-note" style="text-align:start" data-i18n="t.note">Examples for illustration. Day, night and Ramadan shifts available.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap portal">
+    <div>
+      <div class="kick rv" style="--c:var(--coral)"><i></i><span data-i18n="p.k">The client portal</span></div>
+      <h2 class="h2 rv" data-i18n="p.t">Every crew, on one screen.</h2>
+      <p class="intro rv" data-i18n="p.sub">Approved clients get a simple portal that works on any phone. No calls to chase, no spreadsheets.</p>
+      <div class="ticks rv">
+        <div><i style="--c:var(--coral)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><div><b data-i18n="p.1">Request a crew in a minute</b><span data-i18n="p.1d">A short form with big, clear buttons.</span></div></div>
+        <div><i style="--c:var(--violet)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><div><b data-i18n="p.2">See status at a glance</b><span data-i18n="p.2d">Pending, confirmed, on site or completed.</span></div></div>
+        <div><i style="--c:var(--teal)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><div><b data-i18n="p.3">Ask in your own words</b><span data-i18n="p.3d">An assistant drafts the request; nothing is sent until you confirm.</span></div></div>
+      </div>
+    </div>
+    <div class="phone-wrap rv">
+      <div class="phone" role="img" aria-label="Portal on a phone">
+        <div class="scr">
+          <div class="isl"></div>
+          <div class="hd"><small data-i18n="ph.hi">Good morning</small><span data-i18n="ph.t">Your crews</span></div>
+          <div class="mini-map" dir="ltr"><svg viewBox="0 0 300 110" preserveAspectRatio="xMidYMid slice"><path d="M0 0H170L160 40L190 70L200 110H0Z" fill="var(--land)"/><path d="M60 80L110 55L150 30" fill="none" stroke="var(--coral)" stroke-width="6" stroke-linecap="round"/><path d="M110 55L170 85" fill="none" stroke="var(--teal)" stroke-width="6" stroke-linecap="round"/><circle cx="110" cy="55" r="9" fill="var(--ink)" stroke="var(--sun)" stroke-width="3"/><circle cx="150" cy="30" r="6" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"/><circle cx="170" cy="85" r="6" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"/></svg></div>
+          <div class="crew" style="--c:var(--teal)"><span class="dot"></span><div><b data-i18n="ph.c1">Tower A, Al Khobar</b><small data-i18n="ph.c1d">20 workers, until 15 Apr</small></div><span class="st" data-i18n="ph.on">On site</span></div>
+          <div class="crew" style="--c:var(--violet)"><span class="dot"></span><div><b data-i18n="ph.c2">Villas, Dammam</b><small data-i18n="ph.c2d">12 workers, from 5 Jan</small></div><span class="st" data-i18n="ph.ok">Confirmed</span></div>
+          <div class="crew" style="--c:var(--coral)"><span class="dot"></span><div><b data-i18n="ph.c3">Road works, Qatif</b><small data-i18n="ph.c3d">8 workers, night shift</small></div><span class="st" data-i18n="ph.wait">Pending</span></div>
+          <div class="ask"><b data-i18n="ph.ab">Assistant</b><span data-i18n="ph.a">Draft ready: add 5 workers to Tower A from Sunday. Confirm?</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq" style="padding-top:0">
+  <div class="wrap faq">
+    <div>
+      <div class="kick rv" style="--c:var(--sun)"><i></i><span data-i18n="q.k">FAQ</span></div>
+      <h2 class="h2 rv" data-i18n="q.t">Good questions.</h2>
+    </div>
+    <div class="qs">
+      <div class="q"><button aria-expanded="false"><span data-i18n="q1">How quickly can a crew start?</span><span class="pm" aria-hidden="true"></span></button><div class="a"><div><p data-i18n="a1">Usually within a few days, depending on the crew size. Urgent requests go straight to our team and we call you to confirm.</p></div></div></div>
+      <div class="q"><button aria-expanded="false"><span data-i18n="q2">Who can use the portal?</span><span class="pm" aria-hidden="true"></span></button><div class="a"><div><p data-i18n="a2">Companies we've approved. Register once with your company details, we review them, and you get an email when your account is active.</p></div></div></div>
+      <div class="q"><button aria-expanded="false"><span data-i18n="q3">What if a worker doesn't show up?</span><span class="pm" aria-hidden="true"></span></button><div class="a"><div><p data-i18n="a3">Tell us in the portal or by phone and we arrange a replacement as quickly as possible.</p></div></div></div>
+      <div class="q"><button aria-expanded="false"><span data-i18n="q4">Can I extend or end a job early?</span><span class="pm" aria-hidden="true"></span></button><div class="a"><div><p data-i18n="a4">Yes. Open the crew in the portal and choose Extend, Add workers or End early. Our team confirms every change.</p></div></div></div>
+      <div class="q"><button aria-expanded="false"><span data-i18n="q5">Is my company's information private?</span><span class="pm" aria-hidden="true"></span></button><div class="a"><div><p data-i18n="a5">Each company sees only its own requests and crews. Data is encrypted and backed up daily.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-bottom:20px">
+  <div class="wrap">
+    <div class="contact rv">
+      <svg class="deco" viewBox="0 0 260 260" aria-hidden="true"><path d="M20 240V140l60-60h80l80-80" fill="none" stroke="var(--coral)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><path d="M80 260V180l80-40h100" fill="none" stroke="var(--teal)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><circle cx="160" cy="80" r="14" fill="var(--bg)" stroke="var(--ink)" stroke-width="5"/><circle cx="160" cy="140" r="14" fill="var(--sun)"/></svg>
+      <div>
+        <h2 class="h2" data-i18n="c.t">Next stop: your site.</h2>
+        <p class="intro" data-i18n="c.sub">Register to request crews online, or leave your number and we'll call you back.</p>
+        <div class="ctas">
+          <button class="btn btn-coral" data-open="register" data-i18n="cta.registerCo">Register your company</button>
+          <button class="btn btn-soft" data-open="signin" data-i18n="cta.signin">Sign in</button>
+        </div>
+        <div class="c-lines">
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span class="ltr">+966 5X XXX XXXX</span></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></svg><span class="ltr">hello@masar.sa</span></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span data-i18n="c.addr">Dammam, Eastern Province</span></div>
+        </div>
+      </div>
+      <form class="cform" id="cform" novalidate>
+        <h3 data-i18n="cf.t">Request a call back</h3>
+        <div class="two">
+          <label><span data-i18n="cf.name">Name</span><input type="text" autocomplete="name"></label>
+          <label><span data-i18n="cf.co">Company</span><input type="text" autocomplete="organization"></label>
+        </div>
+        <label><span data-i18n="cf.phone">Mobile number</span><input type="tel" dir="ltr" autocomplete="tel" placeholder="05X XXX XXXX"></label>
+        <label><span data-i18n="cf.msg">How many workers, where, and when?</span><textarea></textarea></label>
+        <button class="btn btn-main" type="submit" data-i18n="cf.send">Send</button>
+        <div class="sent" role="status"><div><div class="okc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><p data-i18n="cf.ok">Sent. We'll call you within one working day.</p></div></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="var(--logo)"/><path d="M9 28V17l11 8 11-8v11" fill="none" stroke="var(--sun)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="14" r="3.4" fill="var(--coral)"/><circle cx="31" cy="14" r="3.4" fill="var(--teal)"/></svg><span data-i18n="brand">Masar</span></span>
+    <nav><a href="#what" data-i18n="nav.what">What we do</a><a href="#how" data-i18n="nav.how">How it works</a><a href="#faq" data-i18n="nav.faq">FAQ</a><a href="#contact" data-i18n="nav.contact">Contact</a></nav>
+    <span><span data-i18n="ft.copy">© 2026 Masar. All rights reserved.</span> <span data-i18n="ft.by">Built by</span> <b>Melerion Systems</b></span>
+  </div>
+</footer>
+
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="scrim" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mT">
+    <div class="grab"></div>
+    <div class="mhead">
+      <div class="pill" role="tablist"><button role="tab" id="tReg" aria-pressed="true" data-tab="register" data-i18n="cta.register">Register</button><button role="tab" id="tIn" aria-pressed="false" data-tab="signin" data-i18n="cta.signin">Sign in</button></div>
+      <button class="close" data-close data-i18n-aria="close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="pane" id="pReg">
+      <div id="regWrap">
+        <h2 id="mT" data-i18n="m.t">Register your company</h2>
+        <p class="sub" data-i18n="m.sub">We review every application and email you once you're approved.</p>
+        <form class="form" id="regForm" novalidate>
+          <label><span data-i18n="m.co">Company name</span><input type="text" autocomplete="organization"></label>
+          <div class="two">
+            <label><span data-i18n="m.cr">CR number</span><input type="text" inputmode="numeric" dir="ltr"></label>
+            <label><span data-i18n="m.city">City</span><select><option data-i18n="ct1">Dammam</option><option data-i18n="ct2">Al Khobar</option><option data-i18n="ct3">Dhahran</option><option data-i18n="ct4">Qatif</option><option data-i18n="ct5">Jubail</option><option data-i18n="ct6">Al-Ahsa</option><option data-i18n="ct7">Other</option></select></label>
+          </div>
+          <div class="two">
+            <label><span data-i18n="m.person">Contact person</span><input type="text" autocomplete="name"></label>
+            <label><span data-i18n="m.mobile">Mobile number</span><input type="tel" dir="ltr" autocomplete="tel" placeholder="05X XXX XXXX"></label>
+          </div>
+          <label><span data-i18n="m.email">Work email</span><input type="email" dir="ltr" autocomplete="email"></label>
+          <label><span data-i18n="m.pass">Password</span><input type="password" dir="ltr" autocomplete="new-password"></label>
+          <button class="btn btn-coral" type="submit" data-i18n="m.go">Submit for approval</button>
+        </form>
+      </div>
+      <div class="okpane" id="regOk" hidden>
+        <div class="okc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h2 data-i18n="m.okT">Application received</h2>
+        <p class="sub" data-i18n="m.okD">Your account is waiting for approval. We'll email you as soon as our team has reviewed it.</p>
+        <span class="badge" data-i18n="m.badge">Pending approval</span>
+      </div>
+    </div>
+    <div class="pane" id="pIn" hidden>
+      <h2 data-i18n="i.t">Welcome back</h2>
+      <p class="sub" data-i18n="i.sub">Sign in to request crews and follow your sites.</p>
+      <form class="form" id="inForm" novalidate>
+        <label><span data-i18n="m.email">Work email</span><input type="email" dir="ltr" autocomplete="email"></label>
+        <label><span data-i18n="m.pass">Password</span><input type="password" dir="ltr" autocomplete="current-password"></label>
+        <a href="#" class="lnk" data-i18n="i.forgot">Forgot password?</a>
+        <button class="btn btn-main" type="submit" data-i18n="cta.signin">Sign in</button>
+      </form>
+      <p class="pnote" id="inNote" hidden data-i18n="i.note">This is a design preview. Sign-in will work in the live portal.</p>
+    </div>
+  </div>
+</div>
+
+<div class="chip" id="chip"><span data-i18n="demo">Design preview. Name, logo and text are placeholders.</span><button id="chipX" data-i18n-aria="close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+
+<script>
+{
+const D={
+en:{"brand":"Masar","nav.what":"What we do","nav.how":"How it works","nav.time":"Durations","nav.faq":"FAQ","nav.contact":"Contact","th.light":"Light","th.dark":"Dark","close":"Close",
+"cta.signin":"Sign in","cta.register":"Register","cta.registerCo":"Register your company","cta.see":"See how it works",
+"h.a":"Your site,","h.b":"fully crewed.","h.sub":"We supply construction workers to contractors across the Eastern Province. You tell us how many people, where and for how long. We bring the crew to your site, every day, until the job is done.",
+"lg.n":"North line","lg.c":"Coast line","lg.s":"South line",
+"map.gulf":"ARABIAN GULF","map.tag":"cities our crews reach every day",
+"c.jub":"Jubail","c.ras":"Ras Tanura","c.qat":"Qatif","c.kho":"Al Khobar","c.dha":"Dhahran","c.abq":"Abqaiq","c.ahs":"Al-Ahsa","c.base":"Our base, Dammam",
+"w.k":"What we do","w.t":"You build. We bring the people.","w.sub":"Manpower supply means you get a ready crew without hiring, housing or managing workers yourself. Here is how the three sides fit together.",
+"w.n1":"Your company","w.n1d":"Tell us how many workers, which site and which dates. That's your whole job.","w.n2d":"We do the people side, from start to finish.",
+"w.c1":"Find workers","w.c2":"Check papers and safety","w.c3":"Schedule crews","w.c4":"Transport to site","w.c5":"Replace absences",
+"w.n3":"Your site","w.n3d":"A ready crew arrives every morning, for as long as you need them.","w.note":"You deal with one company and one contact. We deal with everything else.",
+"r.k":"How it works","r.t":"From your request to a crew on site.",
+"r.s1n":"Step 1","r.s1":"You send a request","r.s1d":"Open the portal on your phone, choose the number of workers, the site and the dates. Or just type it to the assistant, in Arabic or English.",
+"r.s2n":"Step 2","r.s2":"We pick your crew","r.s2d":"Our team chooses workers who are free for your full period, checked and ready, then confirms the crew with you.",
+"r.s3n":"Step 3","r.s3":"The crew arrives on site","r.s3d":"Workers are brought to your site, ready to start. If someone can't make it, we send a replacement.",
+"r.s4n":"Step 4","r.s4":"You stay in control","r.s4d":"See every crew and end date in one place. Extend, add workers or finish early with a tap, and we confirm.",
+"sc.w":"Workers: 20","sc.s":"Al Khobar","sc.d":"1 Jan – 31 Mar","sc.send":"Send","sc.bub":"20 workers","sc.bub2":"3 months","sc.crew":"Your crew",
+"sc.m1":"Jan","sc.m2":"Feb","sc.m3":"Mar","sc.m4":"Apr","sc.r1":"Tower A","sc.r2":"Villas","sc.r3":"Road works","sc.ext":"Extended to 15 Apr",
+"t.k":"Durations","t.t":"A few days or the whole project.","t.sub":"Crews scale with your schedule. Three typical examples:",
+"months":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+"t.r1":"Short job","t.r1d":"8 workers, 1 month","t.r2":"Phase support","t.r2d":"25 workers, 3 months","t.r3":"Full project","t.r3d":"60 workers, 10 months","t.e2":"25","t.e3":"60 workers on site",
+"t.note":"Examples for illustration. Day, night and Ramadan shifts available.",
+"p.k":"The client portal","p.t":"Every crew, on one screen.","p.sub":"Approved clients get a simple portal that works on any phone. No calls to chase, no spreadsheets.",
+"p.1":"Request a crew in a minute","p.1d":"A short form with big, clear buttons.","p.2":"See status at a glance","p.2d":"Pending, confirmed, on site or completed.","p.3":"Ask in your own words","p.3d":"An assistant drafts the request; nothing is sent until you confirm.",
+"ph.hi":"Good morning","ph.t":"Your crews","ph.c1":"Tower A, Al Khobar","ph.c1d":"20 workers, until 15 Apr","ph.c2":"Villas, Dammam","ph.c2d":"12 workers, from 5 Jan","ph.c3":"Road works, Qatif","ph.c3d":"8 workers, night shift","ph.on":"On site","ph.ok":"Confirmed","ph.wait":"Pending","ph.ab":"Assistant","ph.a":"Draft ready: add 5 workers to Tower A from Sunday. Confirm?",
+"q.k":"FAQ","q.t":"Good questions.","q1":"How quickly can a crew start?","a1":"Usually within a few days, depending on the crew size. Urgent requests go straight to our team and we call you to confirm.",
+"q2":"Who can use the portal?","a2":"Companies we've approved. Register once with your company details, we review them, and you get an email when your account is active.",
+"q3":"What if a worker doesn't show up?","a3":"Tell us in the portal or by phone and we arrange a replacement as quickly as possible.",
+"q4":"Can I extend or end a job early?","a4":"Yes. Open the crew in the portal and choose Extend, Add workers or End early. Our team confirms every change.",
+"q5":"Is my company's information private?","a5":"Each company sees only its own requests and crews. Data is encrypted and backed up daily.",
+"c.t":"Next stop: your site.","c.sub":"Register to request crews online, or leave your number and we'll call you back.","c.addr":"Dammam, Eastern Province",
+"cf.t":"Request a call back","cf.name":"Name","cf.co":"Company","cf.phone":"Mobile number","cf.msg":"How many workers, where, and when?","cf.send":"Send","cf.ok":"Sent. We'll call you within one working day.",
+"ft.copy":"© 2026 Masar. All rights reserved.","ft.by":"Built by",
+"m.t":"Register your company","m.sub":"We review every application and email you once you're approved.","m.co":"Company name","m.cr":"CR number","m.city":"City","m.person":"Contact person","m.mobile":"Mobile number","m.email":"Work email","m.pass":"Password","m.go":"Submit for approval",
+"m.okT":"Application received","m.okD":"Your account is waiting for approval. We'll email you as soon as our team has reviewed it.","m.badge":"Pending approval",
+"ct1":"Dammam","ct2":"Al Khobar","ct3":"Dhahran","ct4":"Qatif","ct5":"Jubail","ct6":"Al-Ahsa","ct7":"Other",
+"i.t":"Welcome back","i.sub":"Sign in to request crews and follow your sites.","i.forgot":"Forgot password?","i.note":"This is a design preview. Sign-in will work in the live portal.",
+"demo":"Design preview. Name, logo and text are placeholders.","doc":"Masar | Crews for every site"},
+ar:{"brand":"مسار","nav.what":"ماذا نقدم","nav.how":"كيف نعمل","nav.time":"المدد","nav.faq":"الأسئلة الشائعة","nav.contact":"تواصل معنا","th.light":"فاتح","th.dark":"داكن","close":"إغلاق",
+"cta.signin":"تسجيل الدخول","cta.register":"التسجيل","cta.registerCo":"سجّل شركتك","cta.see":"شاهد كيف نعمل",
+"h.a":"موقعك،","h.b":"بطاقم مكتمل.","h.sub":"نوفّر عمال الإنشاءات للمقاولين في المنطقة الشرقية. أخبرنا كم شخصاً، وأين، ولأي مدة، ونحن نوصل الطاقم إلى موقعك كل يوم حتى ينتهي العمل.",
+"lg.n":"الخط الشمالي","lg.c":"الخط الساحلي","lg.s":"الخط الجنوبي",
+"map.gulf":"الخليج العربي","map.tag":"مدن يصلها طاقمنا كل يوم",
+"c.jub":"الجبيل","c.ras":"رأس تنورة","c.qat":"القطيف","c.kho":"الخبر","c.dha":"الظهران","c.abq":"بقيق","c.ahs":"الأحساء","c.base":"مقرنا، الدمام",
+"w.k":"ماذا نقدم","w.t":"أنت تبني، ونحن نوفّر الأيدي العاملة.","w.sub":"توفير العمالة يعني أن تحصل على طاقم جاهز دون أن توظّف العمال أو تسكنهم أو تديرهم بنفسك. هكذا تترابط الأطراف الثلاثة.",
+"w.n1":"شركتك","w.n1d":"أخبرنا كم عاملاً، وأي موقع، وأي تواريخ. هذا كل ما عليك.","w.n2d":"نتولى كل ما يتعلق بالعمال، من البداية إلى النهاية.",
+"w.c1":"إيجاد العمال","w.c2":"التحقق من الأوراق والسلامة","w.c3":"جدولة الطواقم","w.c4":"النقل إلى الموقع","w.c5":"تعويض الغياب",
+"w.n3":"موقعك","w.n3d":"يصل طاقم جاهز كل صباح، طوال المدة التي تحتاجها.","w.note":"تتعامل مع شركة واحدة وجهة اتصال واحدة، ونحن نتولى كل ما عدا ذلك.",
+"r.k":"كيف نعمل","r.t":"من طلبك إلى طاقم في الموقع.",
+"r.s1n":"الخطوة 1","r.s1":"ترسل طلبك","r.s1d":"افتح البوابة من جوالك، واختر عدد العمال والموقع والتواريخ. أو اكتب طلبك للمساعد بالعربية أو الإنجليزية.",
+"r.s2n":"الخطوة 2","r.s2":"نختار طاقمك","r.s2d":"يختار فريقنا عمالاً متاحين طوال مدة عملك، مؤهلين وجاهزين، ثم يؤكد الطاقم معك.",
+"r.s3n":"الخطوة 3","r.s3":"يصل الطاقم إلى الموقع","r.s3d":"ننقل العمال إلى موقعك جاهزين للبدء. وإن تعذّر حضور أحدهم، نرسل بديلاً.",
+"r.s4n":"الخطوة 4","r.s4":"تبقى الأمور بيدك","r.s4d":"شاهد كل طاقم وتاريخ انتهائه في مكان واحد. مدّد أو أضف عمالاً أو أنهِ العمل مبكراً بلمسة، ونحن نؤكد.",
+"sc.w":"العمال: 20","sc.s":"الخبر","sc.d":"1 يناير – 31 مارس","sc.send":"إرسال","sc.bub":"20 عاملاً","sc.bub2":"لمدة 3 أشهر","sc.crew":"طاقمك",
+"sc.m1":"يناير","sc.m2":"فبراير","sc.m3":"مارس","sc.m4":"أبريل","sc.r1":"البرج أ","sc.r2":"الفلل","sc.r3":"أعمال الطرق","sc.ext":"تم التمديد إلى 15 أبريل",
+"t.k":"المدد","t.t":"أيام قليلة أو المشروع كاملاً.","t.sub":"يتغير حجم الطاقم مع جدولك. ثلاثة أمثلة شائعة:",
+"months":["ينا","فبر","مار","أبر","ماي","يون","يول","أغس","سبت","أكت","نوف","ديس"],
+"t.r1":"عمل قصير","t.r1d":"8 عمال، شهر واحد","t.r2":"دعم مرحلة","t.r2d":"25 عاملاً، 3 أشهر","t.r3":"مشروع كامل","t.r3d":"60 عاملاً، 10 أشهر","t.e2":"25","t.e3":"60 عاملاً في الموقع",
+"t.note":"أمثلة للتوضيح. تتوفر ورديات نهارية وليلية وورديات رمضان.",
+"p.k":"بوابة العملاء","p.t":"كل طواقمك على شاشة واحدة.","p.sub":"يحصل العملاء المعتمدون على بوابة بسيطة تعمل على أي جوال. لا مكالمات للمتابعة ولا جداول.",
+"p.1":"اطلب طاقماً في دقيقة","p.1d":"نموذج قصير بأزرار كبيرة وواضحة.","p.2":"اعرف الحالة بنظرة","p.2d":"قيد المراجعة، مؤكد، في الموقع أو مكتمل.","p.3":"اطلب بكلماتك","p.3d":"يجهّز المساعد الطلب، ولا يُرسل شيء حتى تؤكد.",
+"ph.hi":"صباح الخير","ph.t":"طواقمك","ph.c1":"البرج أ، الخبر","ph.c1d":"20 عاملاً، حتى 15 أبريل","ph.c2":"الفلل، الدمام","ph.c2d":"12 عاملاً، من 5 يناير","ph.c3":"أعمال طرق، القطيف","ph.c3d":"8 عمال، وردية ليلية","ph.on":"في الموقع","ph.ok":"مؤكد","ph.wait":"قيد المراجعة","ph.ab":"المساعد","ph.a":"المسودة جاهزة: إضافة 5 عمال للبرج أ من الأحد. هل تؤكد؟",
+"q.k":"الأسئلة الشائعة","q.t":"أسئلة مهمة.","q1":"متى يمكن أن يبدأ الطاقم؟","a1":"عادةً خلال أيام قليلة حسب حجم الطاقم. تصل الطلبات العاجلة إلى فريقنا مباشرة ونتصل بك للتأكيد.",
+"q2":"من يمكنه استخدام البوابة؟","a2":"الشركات المعتمدة لدينا. سجّل مرة واحدة ببيانات شركتك، نراجعها، وتصلك رسالة بالبريد عند تفعيل حسابك.",
+"q3":"ماذا لو لم يحضر أحد العمال؟","a3":"أبلغنا عبر البوابة أو بالهاتف، ونرتب بديلاً بأسرع وقت ممكن.",
+"q4":"هل يمكنني تمديد العمل أو إنهاؤه مبكراً؟","a4":"نعم. افتح الطاقم في البوابة واختر تمديد أو إضافة عمال أو إنهاء مبكر. يؤكد فريقنا كل تغيير.",
+"q5":"هل بيانات شركتي خاصة؟","a5":"كل شركة ترى طلباتها وطواقمها فقط. البيانات مشفّرة ومنسوخة احتياطياً كل يوم.",
+"c.t":"المحطة التالية: موقعك.","c.sub":"سجّل لطلب الطواقم عبر الإنترنت، أو اترك رقمك وسنتصل بك.","c.addr":"الدمام، المنطقة الشرقية",
+"cf.t":"اطلب اتصالاً","cf.name":"الاسم","cf.co":"الشركة","cf.phone":"رقم الجوال","cf.msg":"كم عاملاً، وأين، ومتى؟","cf.send":"إرسال","cf.ok":"تم الإرسال. سنتصل بك خلال يوم عمل واحد.",
+"ft.copy":"© 2026 مسار. جميع الحقوق محفوظة.","ft.by":"تطوير",
+"m.t":"سجّل شركتك","m.sub":"نراجع كل طلب تسجيل، وتصلك رسالة بالبريد عند اعتمادك.","m.co":"اسم الشركة","m.cr":"رقم السجل التجاري","m.city":"المدينة","m.person":"اسم المسؤول","m.mobile":"رقم الجوال","m.email":"البريد الإلكتروني للعمل","m.pass":"كلمة المرور","m.go":"إرسال للاعتماد",
+"m.okT":"تم استلام طلبك","m.okD":"حسابك بانتظار الاعتماد، وسنراسلك فور مراجعته من فريقنا.","m.badge":"بانتظار الاعتماد",
+"ct1":"الدمام","ct2":"الخبر","ct3":"الظهران","ct4":"القطيف","ct5":"الجبيل","ct6":"الأحساء","ct7":"أخرى",
+"i.t":"مرحباً بعودتك","i.sub":"سجّل دخولك لطلب الطواقم ومتابعة مواقعك.","i.forgot":"نسيت كلمة المرور؟","i.note":"هذه نسخة تصميمية. سيعمل تسجيل الدخول في البوابة الفعلية.",
+"demo":"نسخة تصميمية. الاسم والشعار والنصوص مؤقتة.","doc":"مسار | طواقم لكل موقع"}
+};
+const root=document.documentElement;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lang=root.lang==='ar'?'ar':'en';
+const t=k=>(D[lang][k]!==undefined?D[lang][k]:D.en[k]);
+const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+
+/* pick scene: candidate workers */
+(function(){
+  const pts=[[30,60],[78,60],[126,60],[30,120],[78,120],[126,120],[54,176],[102,176]];
+  const chosen=[0,2,4,5];
+  $('#pick').innerHTML=pts.map((p,i)=>{
+    const on=chosen.includes(i);
+    return `<g><rect x="${p[0]-20}" y="${p[1]-26}" width="40" height="48" rx="12" fill="var(--card)" stroke="${on?'var(--violet)':'var(--line-2)'}" stroke-width="${on?3:2}"/><use href="#wk" x="${p[0]-10}" y="${p[1]-20}" width="20" height="34"/>${on?`<g class="ok k${chosen.indexOf(i)+1}"><circle cx="${p[0]+16}" cy="${p[1]-22}" r="9" fill="var(--violet)"/><path d="M${p[0]+12} ${p[1]-22}l3 3 5-6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>`:''}</g>`;
+  }).join('');
+})();
+
+function axis(){$('#axis').innerHTML=t('months').map(m=>`<span>${m}</span>`).join('');}
+function syncToggles(){
+  $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+  $$('[data-theme-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.themeSet===root.dataset.theme));
+}
+function apply(){
+  root.lang=lang;root.dir=lang==='ar'?'rtl':'ltr';
+  $$('[data-i18n]').forEach(el=>{const v=t(el.dataset.i18n);if(typeof v==='string')el.textContent=v;});
+  $$('[data-i18n-aria]').forEach(el=>el.setAttribute('aria-label',t(el.dataset.i18nAria)));
+  document.title=t('doc');axis();syncToggles();
+}
+const vt=fn=>{if(document.startViewTransition&&!reduce)document.startViewTransition(fn);else fn();};
+$$('[data-lang]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.lang===lang)return;lang=b.dataset.lang;save('ms-lang',lang);vt(apply);}));
+$$('[data-theme-set]').forEach(b=>b.addEventListener('click',()=>{const th=b.dataset.themeSet;if(th===root.dataset.theme)return;save('ms-theme',th);vt(()=>{root.dataset.theme=th;syncToggles();});}));
+
+/* header */
+const top=$('#top'),burger=$('#burger');
+burger.addEventListener('click',()=>{const o=top.classList.toggle('open');burger.setAttribute('aria-expanded',o);});
+$$('#sheetNav a,#sheetNav [data-open]').forEach(a=>a.addEventListener('click',()=>{top.classList.remove('open');burger.setAttribute('aria-expanded','false');}));
+document.addEventListener('click',e=>{if(top.classList.contains('open')&&!top.contains(e.target)){top.classList.remove('open');burger.setAttribute('aria-expanded','false');}});
+
+/* route: bus follows scroll */
+const route=$('#route'),stops=$$('.stop');
+let ticking=false;
+function onScroll(){
+  top.classList.toggle('scrolled',scrollY>8);
+  const r=route.getBoundingClientRect(),h=innerHeight;
+  const p=Math.min(1,Math.max(0,(h*.55-r.top)/r.height));
+  route.style.setProperty('--p',(p*100).toFixed(2)+'%');
+  stops.forEach(s=>{const b=s.getBoundingClientRect();if(b.top<h*.7)s.classList.add('on');});
+  ticking=false;
+}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll);}},{passive:true});
+addEventListener('resize',onScroll);
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.2});
+$$('.rv,#dur').forEach(el=>io.observe(el));
+
+/* FAQ */
+$$('.q').forEach(q=>q.querySelector('button').addEventListener('click',function(){
+  const open=q.classList.contains('open');
+  $$('.q').forEach(o=>{o.classList.remove('open');o.querySelector('button').setAttribute('aria-expanded','false');});
+  if(!open){q.classList.add('open');this.setAttribute('aria-expanded','true');}
+}));
+
+/* forms + modal */
+$('#cform').addEventListener('submit',e=>{e.preventDefault();e.currentTarget.classList.add('done');});
+const modal=$('#modal');let last=null;
+function tab(n){$('#tReg').setAttribute('aria-pressed',n==='register');$('#tIn').setAttribute('aria-pressed',n==='signin');$('#pReg').hidden=n!=='register';$('#pIn').hidden=n!=='signin';}
+function openM(n){last=document.activeElement;tab(n);modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
+function closeM(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';if(last)last.focus();}
+$$('[data-open]').forEach(b=>b.addEventListener('click',()=>openM(b.dataset.open)));
+$$('[data-close]').forEach(b=>b.addEventListener('click',closeM));
+$$('[data-tab]').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.tab)));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeM();});
+$('#regForm').addEventListener('submit',e=>{e.preventDefault();$('#regWrap').hidden=true;$('#regOk').hidden=false;});
+$('#inForm').addEventListener('submit',e=>{e.preventDefault();$('#inNote').hidden=false;});
+$('#chipX').addEventListener('click',()=>$('#chip').classList.add('hide'));
+
+apply();onScroll();
+requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.add('ready')));
+}
+</script>
+</body>
+</html>
